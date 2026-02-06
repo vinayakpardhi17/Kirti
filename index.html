@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise for Kittu </title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--primary-color:#ff4d6d;
+--secondary-color:#ff8fa3;
+--glass-bg:rgba(255,255,255,0.25);
+--glass-border:rgba(255,255,255,0.5);
+--text-color:#590d22;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ff9a9e 0%,#fecfef 100%);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:var(--text-color);
+}
+/* ---------- SAME STYLES (UNCHANGED) ---------- */
+.instructions{
+background:var(--glass-bg);
+backdrop-filter:blur(10px);
+padding:2rem;
+border-radius:20px;
+border:1px solid var(--glass-border);
+text-align:center;
+margin-bottom:2rem;
+}
+.instructions h1{
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+}
+.score-board{
+margin-top:1rem;
+font-size:1.5rem;
+font-weight:600;
+color:var(--primary-color);
+}
+.hiding-spots-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:2rem;
+max-width:800px;
+}
+.hiding-spot{
+font-size:3.5rem;
+cursor:pointer;
+position:relative;
+}
+#envelope-stage{display:none;flex-direction:column;align-items:center;}
+.open-btn{
+margin-top:2rem;
+padding:1rem 3rem;
+background:white;
+color:var(--primary-color);
+border:none;
+border-radius:50px;
+font-size:1.5rem;
+cursor:pointer;
+}
+/* LETTER */
+#letter-view{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+}
+#letter-view.active{display:flex;}
+.love-letter{
+background:white;
+width:90%;
+max-width:600px;
+padding:3rem;
+border-radius:5px;
+}
+.love-letter h2{
+font-family:'Dancing Script',cursive;
+font-size:2.5rem;
+color:var(--primary-color);
+text-align:center;
+margin-bottom:2rem;
+}
+.love-letter p{
+font-family:'Dancing Script',cursive;
+font-size:1.6rem;
+margin-bottom:1.5rem;
+}
+</style>
+</head>
+<body>
+<div id="game-stage">
+<div class="instructions">
+<h1>Find My Heart</h1>
+<p>Kittu , I've hidden 3 hearts inside these gifts.<br>Click them to find where my heart lies!</p>
+<div class="score-board">Hearts Found: <span id="counter">0</span>/3</div>
+</div>
+<div class="hiding-spots-container"></div>
+</div>
+<div id="envelope-stage">
+<button class="open-btn" onclick="openEnvelope()">Open Your Letter</button>
+</div>
+<div id="letter-view">
+<div class="love-letter">
+<h2>My Dearest Kittu ,</h2>
+<p>Just like you found these hidden hearts, you've found the deepest parts of my soul.</p>
+<p>Every moment with you is a beautiful surprise I cherish, a gift I never want to stop opening.</p>
+<p>Kittu , you make my world brighter, my days happier, and my life more meaningful.</p>
+<p>Thank you for being my adventure, my comfort, and my love.</p>
+<p>Happy Valentine's Day, Kittu ! ❤️</p>
+<p style="text-align:right;">- Yours forever</p>
+</div>
+</div>
+<script>
+let heartsFound=0;
+const totalHearts=3;
+const hidingItems=['🎁','🧸','💐','☁️','💌','🍬','🧁','🌹'];
+window.onload=function(){
+const container=document.querySelector('.hiding-spots-container');
+for(let i=0;i<12;i++){
+const spot=document.createElement('div');
+spot.classList.add('hiding-spot');
+spot.innerText=hidingItems[Math.floor(Math.random()*hidingItems.length)];
+spot.dataset.hasHeart=i<3;
+spot.onclick=()=>checkSpot(spot);
+container.appendChild(spot);
+}
+}
+function checkSpot(el){
+if(el.dataset.checked) return;
+el.dataset.checked=true;
+if(el.dataset.hasHeart==="true"){
+heartsFound++;
+el.innerText="❤️";
+document.getElementById('counter').innerText=heartsFound;
+if(heartsFound===3){
+document.getElementById('game-stage').style.display="none";
+document.getElementById('envelope-stage').style.display="flex";
+}
+}else{
+el.style.opacity=0.3;
+}
+}
+function openEnvelope(){
+document.getElementById('letter-view').classList.add('active');
+}
+</script>
+</body>
+</html>
